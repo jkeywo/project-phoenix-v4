@@ -1,5 +1,6 @@
 [
-  {"path": "/AllStationsEngage/Content/Paks/AllStationsEngage-Wasm.pak", "url": "AllStationsEngage/Content/Paks/AllStationsEngage-Wasm.pak", "size": 64764004, "sha1": "455cd5887efe46c85fa8a9828fc08d501911d2c1"},
+  {"path": "/AllStationsEngage/Content/Paks/ASTC/AllStationsEngage-Wasm_ASTC.pak", "url": "AllStationsEngage/Content/Paks/ASTC/AllStationsEngage-Wasm_ASTC.pak", "size": 75635209, "sha1": "9e4618549e8fa631a34f50b4f6c8981e75cb2ba0", "set": "astc"},
+  {"path": "/AllStationsEngage/Content/Paks/AllStationsEngage-Wasm.pak", "url": "AllStationsEngage/Content/Paks/AllStationsEngage-Wasm.pak", "size": 64764004, "sha1": "8ba6a75516c0bb9a6adfc506e69259292e2646f1", "set": "bc"},
   {"path": "/Engine/Config/StagedBuild_AllStationsEngage.ini", "url": "Engine/Config/StagedBuild_AllStationsEngage.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
   {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"}
 ]

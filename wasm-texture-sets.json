@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "sets": [
+    {"name": "bc", "features": ["texture-compression-bc"], "only": ["AllStationsEngage/Content/Paks/AllStationsEngage-Wasm.pak"]},
+    {"name": "astc", "features": ["texture-compression-astc"], "folder": "ASTC", "files": ["AllStationsEngage/Content/Paks/ASTC/AllStationsEngage-Wasm_ASTC.pak"]}
+  ]
+}
