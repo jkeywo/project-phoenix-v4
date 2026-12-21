@@ -277,39 +277,95 @@ async function deleteDataCache() {
   // Nothing starts (the service worker, the GPU device, the manifest, the download, the engine) before the start gate opens:
   // on an iPhone or iPad a link preview runs the page without a visit (wasm-gate.js, <meta name="ue-start-gate">)
   if (window.ueStartGate) await window.ueStartGate;
-  // A host without header control (ue-sw-isolation 1): the service worker adds the isolation headers, then the
-  // page reloads once under it. A second load that is still not isolated goes on to the compat check's message
-  if (pageMeta('ue-sw-isolation') === '1' && !window.crossOriginIsolated && 'serviceWorker' in navigator && query.get('sw') !== '0') {
-    let tried = false;
-    try { tried = sessionStorage.getItem('ue.isolation.reload') === '1'; } catch (e) { tried = true; }
-    // a host that turned the worker off ({"sw":"off"}) gets no register-and-reload loop, and the data cache goes here, before
-    // the compat check: without the worker this visit is not isolated, so that check stops it (also after an earlier try)
-    // (after an earlier try the read is bounded: that visit went straight to the compat check before, and a read that does not
-    // answer must not hold it; a read that does not answer in time counts as no switch)
-    if (await (tried ? Promise.race([swKilled(), new Promise((resolve) => setTimeout(() => resolve(false), SW_OFF_DELETE_MS))]) : swKilled())) {
-      tried = true;
-      console.log('PAGE ISOLATION skipped: the data cache is off for this site');
+// Inserted into Unreal's wasm-loader.js after the start gate, before the compatibility check.
+async function ensurePagesIsolation() {
+  // Keep the retry budget on this navigation. Session storage may be blocked or
+  // contain the marker from an interrupted launch. Never log the URL or join code.
+  const url = new URL(location.href);
+  const attempt = ['1', '2'].includes(url.searchParams.get('_ase_iso')) ? Number(url.searchParams.get('_ase_iso')) : 0;
+  const details = { attempt, secure: isSecureContext, framed: self !== top,
+    isolated: !!self.crossOriginIsolated, shared: typeof SharedArrayBuffer !== 'undefined' };
+  const report = (result, error) => {
+    console.log('PAGE ISOLATION ' + result + ' ' + JSON.stringify({
+      ...details, error: error?.name, ms: Math.round(performance.now())
+    }));
+  };
+  if (attempt) {
+    url.searchParams.delete('_ase_iso');
+    try { history.replaceState(history.state, '', url); } catch (error) { report('url-cleanup', error); }
+  }
+  try {
+    details.storage = sessionStorage.getItem('ue.isolation.reload') === '1' ? 'marked' : 'available';
+    sessionStorage.removeItem('ue.isolation.reload');
+  } catch { details.storage = 'blocked'; }
+  const stop = (reason, advice, error) => {
+    report(reason, error);
+    window.aseIsolationError = 'Game threads need cross-origin isolation. ' + advice +
+      ' If this continues, download the log (' + reason + ').';
+    return false;
+  };
+  const browserAdvice = 'Open the link directly in Chrome or Safari and allow site data for this site.';
+  let worker;
+  try {
+    worker = navigator.serviceWorker;
+    details.controlled = !!worker?.controller;
+    details.worker = !!worker;
+  } catch (error) {
+    if (!details.isolated) return stop('worker-denied', browserAdvice, error);
+  }
+  if (details.isolated && details.shared) { report('ready'); return false; }
+  if (details.framed || !details.secure) return stop('context', browserAdvice);
+  if (!worker) return stop('worker-unavailable', browserAdvice);
+  if (query.get('sw') === '0') return stop('worker-disabled', 'Open the link without the sw=0 option.');
+  if (details.isolated) return stop('shared-memory-unavailable', 'Try a current browser with shared memory enabled.');
+  if (attempt >= 2) return stop('still-unisolated', browserAdvice);
+
+  async function bounded(promise, ms) {
+    let timer;
+    try {
+      return await Promise.race([promise, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new DOMException('Timed out', 'TimeoutError')), ms);
+      })]);
+    } finally { clearTimeout(timer); }
+  }
+  const retryAdvice = 'Check your connection and refresh the page.';
+  try {
+    if (await bounded(swKilled(), 8000)) {
       await turnedOff('going on');
+      return stop('site-disabled', 'The site has disabled its service worker. Try again later.');
     }
-    if (!tried) {
-      try {
-        const registration = await navigator.serviceWorker.register(swUrl());
-        // wait for the isolating worker itself (an older worker without isolate=1 makes 'ready' resolve at once,
-        // and the reload would not be isolated)
-        await new Promise((resolve) => {
-          const isolating = () => registration.active && /[?&]isolate=1(?:&|$)/.test(registration.active.scriptURL) && registration.active.state === 'activated';
-          if (isolating()) { resolve(); return; }
-          const poll = setInterval(() => { if (isolating()) { clearInterval(poll); resolve(); } }, 50);
-          setTimeout(() => { clearInterval(poll); resolve(); }, 5000);
-        });
-        sessionStorage.setItem('ue.isolation.reload', '1');
-        console.log('PAGE ISOLATION reload under the service worker');
-        location.reload();
-        return;
-      } catch (e) { console.log('PAGE ISOLATION fallback failed: ' + e); }
+  } catch (error) { return stop('manifest-timeout', retryAdvice, error); }
+
+  for (let pass = 1; pass <= 2; pass++) {
+    details.pass = pass;
+    try {
+      const registration = await bounded(worker.register(swUrl(), { updateViaCache: 'none' }), 10000);
+      const deadline = performance.now() + 10000;
+      while (true) {
+        const active = registration.active;
+        details.active = active?.state || 'none';
+        details.installing = registration.installing?.state || 'none';
+        details.waiting = registration.waiting?.state || 'none';
+        if (active?.state === 'activated' && new URL(active.scriptURL).searchParams.get('isolate') === '1') break;
+        if (performance.now() >= deadline) throw new DOMException('Activation timed out', 'TimeoutError');
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      details.controlled = !!worker.controller;
+      // Preserve Unreal's iOS gate hint where possible, but never depend on it.
+      try { sessionStorage.setItem('ue.isolation.reload', '1'); } catch { details.storage = 'blocked'; }
+      url.searchParams.set('_ase_iso', String(attempt + 1));
+      report('reload');
+      location.replace(url);
+      return true;
+    } catch (error) {
+      if (error.name === 'SecurityError' || error.name === 'NotAllowedError') return stop('worker-denied', browserAdvice, error);
+      if (pass === 2) return stop('worker-failed', retryAdvice, error);
+      report('retry', error);
+      await new Promise(resolve => setTimeout(resolve, 400));
     }
   }
-  try { sessionStorage.removeItem('ue.isolation.reload'); } catch (e) { /* private window */ }
+}
+if (await ensurePagesIsolation()) return;
   // Stop at a browser that cannot run the game; the GPU adapter is asked for while the manifest loads
   ueSteps.set('browser', 'active');
   const unsupported = window.ueCompat ? window.ueCompat.check() : null;

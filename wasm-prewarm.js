@@ -913,7 +913,7 @@
         say('ready', summary('ready'));
         try { localStorage.setItem(visitKey(pack), String(Date.now())); } catch (e) { /* a private window: every visit replays it all */ }
         // 10 s after ready the maps go: later creations go to the browser unchanged
-        setTimeout(() => drop('ready + 10 s'), 10000);
+        setTimeout(() => drop('ready + 180 s'), 180000);
         // The compile farm fills Metal's cache for the engine's own creates until 60 s after ready
         if (farmStats.t_start) setTimeout(() => farmFinish('cutoff ' + FARM_AFTER_READY_MS / 1000 + ' s after ready'), FARM_AFTER_READY_MS);
       }, { once: true });

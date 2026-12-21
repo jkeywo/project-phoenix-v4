@@ -265,7 +265,7 @@ window.ueCompat = (() => {
       { id: 'threads', pass: validates(lowered ? memory32Threads : memory64Threads), message: line('This browser cannot share WebAssembly memory between threads.') },
       { id: 'simd', pass: validates(simd), message: line('This browser has no WebAssembly SIMD.') },
       { id: 'cross_origin_isolated', pass: isolated,
-        message: isolated ? '' : isolationMessage() },
+        message: isolated ? '' : (window.aseIsolationError || isolationMessage()) },
       { id: 'webgpu', pass: !!navigator.gpu,
         message: b.os === 'Android'
           ? (b.name === 'Firefox' ? 'Firefox for Android has no WebGPU, which the game draws with. Try it in Chrome.' : noAdapterAndroid(b))
