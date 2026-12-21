@@ -421,6 +421,17 @@ window.ueCompat = (() => {
   // The adapter, as the RHI asks for it (WebGPUDevice.cpp: high performance). Resolves to { message, adapter }; message is
   // null when the game can draw. Cached: the loader and the report share one request
   let probed = null;
+
+  let launchAdapter = null;
+  function takeLaunchAdapter(options) {
+    const adapter = launchAdapter;
+    launchAdapter = null;
+    if (!adapter || options?.powerPreference !== 'high-performance' ||
+        (options.featureLevel && options.featureLevel !== 'core') ||
+        options.forceFallbackAdapter || options.xrCompatible) return null;
+    console.log('PAGE GPU using compatibility adapter for Unreal');
+    return adapter;
+  }
   let adapterNow = null;  // the adapter's summary once probe() has it (runningTier)
   function probe() {
     if (probed) return probed;
@@ -429,6 +440,7 @@ window.ueCompat = (() => {
       let adapter = null;
       try {
         adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+        launchAdapter = adapter;
       } catch (e) {
         resolveSet(null);
         return { message: 'The browser refused a WebGPU adapter: ' + e, adapter: null };
@@ -1358,7 +1370,7 @@ window.ueCompat = (() => {
     return { pool: rule(workers), rule: rule(navigator.hardwareConcurrency - 4) };
   }
 
-  return { check, failed: () => failedId, fromDisk, probe, noAdapter: () => noAdapterSeen, report, warnings, browser, gpuBench, benchMs, pickScreenPercentage, startArgs, pick, pickTier, stageHas, runningTier, tierSwitches, asksUpperTier, dropTierSwitches, advice, policy, minAppleVersion, textureSet, hasTextureSets, deviceClass, threading, capPool, opfs };
+  return { takeLaunchAdapter, check, failed: () => failedId, fromDisk, probe, noAdapter: () => noAdapterSeen, report, warnings, browser, gpuBench, benchMs, pickScreenPercentage, startArgs, pick, pickTier, stageHas, runningTier, tierSwitches, asksUpperTier, dropTierSwitches, advice, policy, minAppleVersion, textureSet, hasTextureSets, deviceClass, threading, capPool, opfs };
 })();
 
 // ?bench=<kind>: a project that stages its own wasm-bench.js (the engine template has none) gets it loaded; the script sets

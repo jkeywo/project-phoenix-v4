@@ -318,6 +318,43 @@ async function ensurePagesIsolation() {
   if (!worker) return stop('worker-unavailable', browserAdvice);
   if (query.get('sw') === '0') return stop('worker-disabled', 'Open the link without the sw=0 option.');
   if (details.isolated) return stop('shared-memory-unavailable', 'Try a current browser with shared memory enabled.');
+  if (document.querySelector('meta[name="ue-sw-isolation"]')?.content === '0') {
+    // A secure top-level navigation can still lack browser isolation. Retry
+    // once with a distinct URL, preserving invites without logging them.
+    if (!attempt) {
+      url.searchParams.set('_ase_iso', '1');
+      report('reload');
+      location.replace(url);
+      return true;
+    }
+    const navigation = performance.getEntriesByType('navigation')[0];
+    details.headerMarker = navigation?.serverTiming?.some(t => t.name === 'ase-isolation-v1');
+    details.cluster = self.originAgentCluster;
+    details.memoryGB = navigator.deviceMemory;
+    details.gpu = !!navigator.gpu;
+    const policy = document.permissionsPolicy || document.featurePolicy;
+    if (policy?.features?.().includes('cross-origin-isolated')) {
+      details.policyAllowed = policy.allowsFeature('cross-origin-isolated');
+    }
+    // This is an independent response. Do not infer the navigation headers
+    // from it or send any invite parameters to the diagnostic endpoint.
+    try {
+      const response = await fetch(location.pathname, {
+        method: 'HEAD', cache: 'no-store', referrerPolicy: 'no-referrer',
+        redirect: 'error', signal: AbortSignal.timeout(4000)
+      });
+      details.checkStatus = response.status;
+      details.coop = response.headers.get('Cross-Origin-Opener-Policy');
+      details.coep = response.headers.get('Cross-Origin-Embedder-Policy');
+      if (response.ok && (details.coop !== 'same-origin' || details.coep !== 'require-corp')) {
+        return stop('header-check-failed', 'The site check did not receive the required headers. Try another network.');
+      }
+    } catch (error) { details.checkError = error.name; }
+    if (details.policyAllowed === false) {
+      return stop('policy-blocked', 'This tab disallows cross-origin isolation. Try a regular browser tab.');
+    }
+    return stop('browser-unisolated', 'This tab still lacks shared memory after a fresh load. Try another browser or device.');
+  }
   if (attempt >= 2) return stop('still-unisolated', browserAdvice);
 
   async function bounded(promise, ms) {

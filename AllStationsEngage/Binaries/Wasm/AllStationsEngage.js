@@ -5203,7 +5203,7 @@ function _emwgpuInstanceRequestAdapter(instancePtr, futureId, options, adapterPt
   }
   runtimeKeepalivePush();
   // requestAdapter
-  WebGPU.Internals.futureInsert(futureId, navigator.gpu.requestAdapter(opts).then(adapter => {
+  WebGPU.Internals.futureInsert(futureId, Promise.resolve(globalThis.ueCompat?.takeLaunchAdapter?.(opts) ?? navigator.gpu.requestAdapter(opts)).then(adapter => {
     runtimeKeepalivePop();
     // requestAdapter fulfilled
     callUserCallback(() => {
@@ -7233,7 +7233,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  41661062: () => {
+  41698854: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7243,14 +7243,14 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41661297: $0 => {
+  41699089: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-ensure", {
       detail: {
         context: UTF8ToString(Number($0))
       }
     }));
   },
-  41661463: ($0, $1, $2) => {
+  41699255: ($0, $1, $2) => {
     var Base = Number($0);
     Module["ueCrash"] = ({
       base: Base,
@@ -7267,7 +7267,7 @@ var ASM_CONSTS = {
       }
     });
   },
-  41661820: () => {
+  41699612: () => {
     if (typeof document === "undefined") return 0;
     var Meta = function(Name) {
       var Element = document.getElementsByName(Name)[0];
@@ -7275,11 +7275,11 @@ var ASM_CONSTS = {
     };
     return Meta("ue-crash-url") && Meta("ue-crash-ensures") === "1" && Meta("ue-crash-consent") === "always" ? 1 : 0;
   },
-  41662120: () => {
+  41699912: () => {
     var Hz = (typeof globalThis !== "undefined" && globalThis["ueDisplayHz"]) ? Number(globalThis["ueDisplayHz"]) : 0;
     return (Hz > 0 && Hz < 1e3) ? Math.round(Hz) : 0;
   },
-  41662290: $0 => {
+  41700082: $0 => {
     var url = UTF8ToString($0);
     var w = null;
     try {
@@ -7303,7 +7303,7 @@ var ASM_CONSTS = {
     } catch (e) {}
     return 2;
   },
-  41662585: $0 => {
+  41700377: $0 => {
     if (typeof BroadcastChannel === "undefined" || typeof location === "undefined") return;
     var Name = "ue-io-" + $0;
     var Page = String(location.href).split("#")[0];
@@ -7329,7 +7329,7 @@ var ASM_CONSTS = {
     Tell();
     if (Container) Container.addEventListener("controllerchange", Tell);
   },
-  41663311: $0 => {
+  41701103: $0 => {
     if (typeof document === "undefined" || typeof wasmMemory === "undefined") return;
     var Hidden = $0;
     var Tell = function() {
@@ -7338,7 +7338,7 @@ var ASM_CONSTS = {
     Tell();
     document.addEventListener("visibilitychange", Tell);
   },
-  41663591: () => {
+  41701383: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7348,20 +7348,20 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41663816: () => {
+  41701608: () => {
     var Fixed = Module["ueFixedMemory"];
     return (Fixed && Fixed["memory"] === wasmMemory && Number.isInteger(Fixed["pages"]) && Fixed["pages"] >= 1) ? Fixed["pages"] : 0;
   },
-  41663987: () => performance.now(),
-  41664017: $0 => {
+  41701779: () => performance.now(),
+  41701809: $0 => {
     globalThis["ueLogFile"] = UTF8ToString(Number($0));
   },
-  41664073: () => {
+  41701865: () => {
     var Agent = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
     return Agent.indexOf("Firefox") < 0 ? 1 : 0;
   },
-  41664220: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
-  41664283: () => {
+  41702012: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
+  41702075: () => {
     var U = navigator.userAgent;
     var Apple = typeof navigator.vendor === "string" && navigator.vendor.indexOf("Apple") === 0;
     if (!Apple && (U.indexOf("AppleWebKit") < 0 || U.indexOf("Chrome") >= 0)) return -1;
@@ -7373,14 +7373,14 @@ var ASM_CONSTS = {
     if (Safari > Major) Major = Safari;
     return Major;
   },
-  41664767: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
-  41664869: () => {
+  41702559: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
+  41702661: () => {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("ue-first-canvas-frame"));
   },
-  41664966: $0 => {
+  41702758: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0)));
   },
-  41665086: ($0, $1, $2, $3) => {
+  41702878: ($0, $1, $2, $3) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7390,7 +7390,7 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41665280: ($0, $1) => {
+  41703072: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7398,14 +7398,14 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41665431: $0 => {
+  41703223: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-hold", {
       detail: {
         capMs: $0
       }
     }));
   },
-  41665571: ($0, $1) => {
+  41703363: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-settled", {
       detail: {
         heldMs: $0,
@@ -7413,27 +7413,27 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41665741: ($0, $1) => {
+  41703533: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0), {
       detail: {
         fraction: $1
       }
     }));
   },
-  41665891: $0 => {
+  41703683: $0 => {
     if (typeof document !== "undefined") {
       var Title = document.title;
       var Open = Title.lastIndexOf(" (");
       document.title = (Open >= 0 && Title.endsWith(")") ? Title.substring(0, Open) : Title) + " (" + UTF8ToString($0) + ")";
     }
   },
-  41666120: () => {
+  41703912: () => {
     const key = "phoenix.lobby.snapshot";
     const save = sessionStorage.getItem(key);
     sessionStorage.removeItem(key);
     return save ? stringToNewUTF8(save) : 0n;
   },
-  41666278: ($0, $1) => {
+  41704070: ($0, $1) => {
     const text = UTF8ToString(Number($0));
     const name = UTF8ToString(Number($1));
     const link = document.createElement("a");
@@ -7447,7 +7447,7 @@ var ASM_CONSTS = {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   },
-  41666629: ($0, $1, $2, $3, $4) => {
+  41704421: ($0, $1, $2, $3, $4) => {
     (function() {
       const id = $0 >>> 0;
       const url = UTF8ToString(Number($1));
@@ -7535,7 +7535,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41668565: () => {
+  41706357: () => {
     (function() {
       if (!navigator.wakeLock || Module.bridgeReleaseScreen) {
         return;
@@ -7576,163 +7576,13 @@ var ASM_CONSTS = {
       acquire();
     })();
   },
-  41669480: () => {
+  41707272: () => {
     if (Module.bridgeReleaseScreen) {
       Module.bridgeReleaseScreen();
     }
   },
-  41669550: () => navigator.onLine ? 1 : 0,
-  41669586: $0 => {
-    (function() {
-      const requests = Module.phoenixHttpRequests;
-      const entry = requests?.get($0 >>> 0);
-      if (!entry) {
-        return;
-      }
-      requests.delete($0 >>> 0);
-      clearTimeout(entry.timer);
-      entry.controller?.abort();
-    })();
-  },
-  41669798: $0 => {
-    (function() {
-      const id = $0 >>> 0;
-      const stores = Module.phoenixStores;
-      const state = stores?.[id];
-      if (!state) {
-        return;
-      }
-      delete stores[id];
-      state.closed = true;
-      state.db?.close();
-      if (state.write) {
-        try {
-          state.write.abort();
-        } catch {}
-      } else {
-        state.release?.();
-      }
-    })();
-  },
-  41670077: ($0, $1) => {
-    (function() {
-      const id = $0 >>> 0, key = UTF8ToString(Number($1));
-      const stores = Module.phoenixStores ||= Object.create(null);
-      const state = {
-        closed: false,
-        db: null,
-        key,
-        release: null,
-        write: null
-      };
-      stores[id] = state;
-      let finished = false;
-      const emit = (ok, text) => {
-        if (state.closed || finished) {
-          return;
-        }
-        finished = true;
-        const data = stringToNewUTF8(text);
-        try {
-          _PhoenixFleetStoreComplete(id, 0, 0, ok && data ? 1 : 0, BigInt(data));
-        } finally {
-          _free(data);
-        }
-      };
-      if (!navigator.locks) {
-        emit(false, "Exclusive browser storage locks unavailable");
-        return;
-      }
-      navigator.locks.request("phoenix-" + key, {
-        ifAvailable: true
-      }, async lock => {
-        if (state.closed) {
-          return;
-        }
-        if (!lock) {
-          emit(false, "Session already open in another tab");
-          return;
-        }
-        await new Promise(release => {
-          state.release = release;
-          const request = indexedDB.open("phoenix-v4", 1);
-          request.onupgradeneeded = () => request.result.createObjectStore("hosts");
-          request.onblocked = () => emit(false, "IndexedDB open blocked");
-          request.onerror = () => emit(false, "IndexedDB open failed");
-          request.onsuccess = () => {
-            if (state.closed || finished) {
-              request.result.close();
-              return;
-            }
-            state.db = request.result;
-            try {
-              const read = state.db.transaction("hosts", "readonly");
-              const get = read.objectStore("hosts").get(key);
-              read.oncomplete = () => emit(true, get.result || "null");
-              read.onabort = () => emit(false, "IndexedDB read failed");
-            } catch {
-              emit(false, "IndexedDB read failed");
-            }
-          };
-        });
-      }).catch(() => emit(false, "Browser storage could not open"));
-    })();
-  },
-  41671614: ($0, $1, $2, $3) => {
-    (function() {
-      const id = $0 >>> 0, low = $1 >>> 0, high = $2 >>> 0;
-      const state = Module.phoenixStores?.[id];
-      const emit = (ok, text) => {
-        const data = text ? stringToNewUTF8(text) : 0;
-        try {
-          _PhoenixFleetStoreComplete(id, low, high, ok ? 1 : 0, BigInt(data));
-        } finally {
-          _free(data);
-        }
-      };
-      if (!state || state.closed || !state.db || state.write) {
-        emit(false, "IndexedDB write unavailable");
-        return;
-      }
-      let write;
-      let failure = "";
-      const finish = ok => {
-        if (state.write !== write) {
-          return;
-        }
-        state.write = null;
-        if (state.closed) {
-          state.release?.();
-        } else {
-          emit(ok && !failure, failure || (ok ? "" : "IndexedDB write aborted"));
-        }
-      };
-      try {
-        write = state.db.transaction("hosts", "readwrite", {
-          durability: "strict"
-        });
-        state.write = write;
-        write.oncomplete = () => finish(true);
-        write.onabort = () => finish(false);
-        if (write.durability !== "strict") {
-          failure = "IndexedDB strict durability unavailable";
-          write.abort();
-          return;
-        }
-        write.objectStore("hosts").put(UTF8ToString(Number($3)), state.key);
-      } catch {
-        failure ||= "IndexedDB write failed";
-        if (!write) {
-          emit(false, failure);
-        } else {
-          try {
-            write.abort();
-          } catch {}
-        }
-      }
-    })();
-  },
-  41672751: ($0, $1, $2, $3) => {
+  41707342: () => navigator.onLine ? 1 : 0,
+  41707378: ($0, $1, $2, $3) => {
     (function() {
       const id = $0, url = UTF8ToString(Number($1)), hello = JSON.parse(UTF8ToString(Number($2))), force = !!$3;
       const all = Module.phoenixLinks || (Module.phoenixLinks = {});
@@ -7944,7 +7794,7 @@ var ASM_CONSTS = {
       bind();
     })();
   },
-  41676090: ($0, $1) => {
+  41710717: ($0, $1) => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s && !s.closed) {
@@ -7952,7 +7802,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41676229: $0 => {
+  41710856: $0 => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s) {
@@ -7968,7 +7818,157 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41676473: () => {
+  41711100: $0 => {
+    (function() {
+      const requests = Module.phoenixHttpRequests;
+      const entry = requests?.get($0 >>> 0);
+      if (!entry) {
+        return;
+      }
+      requests.delete($0 >>> 0);
+      clearTimeout(entry.timer);
+      entry.controller?.abort();
+    })();
+  },
+  41711312: $0 => {
+    (function() {
+      const id = $0 >>> 0;
+      const stores = Module.phoenixStores;
+      const state = stores?.[id];
+      if (!state) {
+        return;
+      }
+      delete stores[id];
+      state.closed = true;
+      state.db?.close();
+      if (state.write) {
+        try {
+          state.write.abort();
+        } catch {}
+      } else {
+        state.release?.();
+      }
+    })();
+  },
+  41711591: ($0, $1) => {
+    (function() {
+      const id = $0 >>> 0, key = UTF8ToString(Number($1));
+      const stores = Module.phoenixStores ||= Object.create(null);
+      const state = {
+        closed: false,
+        db: null,
+        key,
+        release: null,
+        write: null
+      };
+      stores[id] = state;
+      let finished = false;
+      const emit = (ok, text) => {
+        if (state.closed || finished) {
+          return;
+        }
+        finished = true;
+        const data = stringToNewUTF8(text);
+        try {
+          _PhoenixFleetStoreComplete(id, 0, 0, ok && data ? 1 : 0, BigInt(data));
+        } finally {
+          _free(data);
+        }
+      };
+      if (!navigator.locks) {
+        emit(false, "Exclusive browser storage locks unavailable");
+        return;
+      }
+      navigator.locks.request("phoenix-" + key, {
+        ifAvailable: true
+      }, async lock => {
+        if (state.closed) {
+          return;
+        }
+        if (!lock) {
+          emit(false, "Session already open in another tab");
+          return;
+        }
+        await new Promise(release => {
+          state.release = release;
+          const request = indexedDB.open("phoenix-v4", 1);
+          request.onupgradeneeded = () => request.result.createObjectStore("hosts");
+          request.onblocked = () => emit(false, "IndexedDB open blocked");
+          request.onerror = () => emit(false, "IndexedDB open failed");
+          request.onsuccess = () => {
+            if (state.closed || finished) {
+              request.result.close();
+              return;
+            }
+            state.db = request.result;
+            try {
+              const read = state.db.transaction("hosts", "readonly");
+              const get = read.objectStore("hosts").get(key);
+              read.oncomplete = () => emit(true, get.result || "null");
+              read.onabort = () => emit(false, "IndexedDB read failed");
+            } catch {
+              emit(false, "IndexedDB read failed");
+            }
+          };
+        });
+      }).catch(() => emit(false, "Browser storage could not open"));
+    })();
+  },
+  41713128: ($0, $1, $2, $3) => {
+    (function() {
+      const id = $0 >>> 0, low = $1 >>> 0, high = $2 >>> 0;
+      const state = Module.phoenixStores?.[id];
+      const emit = (ok, text) => {
+        const data = text ? stringToNewUTF8(text) : 0;
+        try {
+          _PhoenixFleetStoreComplete(id, low, high, ok ? 1 : 0, BigInt(data));
+        } finally {
+          _free(data);
+        }
+      };
+      if (!state || state.closed || !state.db || state.write) {
+        emit(false, "IndexedDB write unavailable");
+        return;
+      }
+      let write;
+      let failure = "";
+      const finish = ok => {
+        if (state.write !== write) {
+          return;
+        }
+        state.write = null;
+        if (state.closed) {
+          state.release?.();
+        } else {
+          emit(ok && !failure, failure || (ok ? "" : "IndexedDB write aborted"));
+        }
+      };
+      try {
+        write = state.db.transaction("hosts", "readwrite", {
+          durability: "strict"
+        });
+        state.write = write;
+        write.oncomplete = () => finish(true);
+        write.onabort = () => finish(false);
+        if (write.durability !== "strict") {
+          failure = "IndexedDB strict durability unavailable";
+          write.abort();
+          return;
+        }
+        write.objectStore("hosts").put(UTF8ToString(Number($3)), state.key);
+      } catch {
+        failure ||= "IndexedDB write failed";
+        if (!write) {
+          emit(false, failure);
+        } else {
+          try {
+            write.abort();
+          } catch {}
+        }
+      }
+    })();
+  },
+  41714265: () => {
     if (!Module.ueAudioContext?.setSinkId || !navigator.mediaDevices?.enumerateDevices) return 0;
     navigator.mediaDevices.enumerateDevices().then(list => {
       Module.bridgeOutputs = list.filter(d => d.kind === "audiooutput" && d.deviceId && d.deviceId !== "default");
@@ -7977,14 +7977,14 @@ var ASM_CONSTS = {
     });
     return (Module.bridgeOutputs || []).length;
   },
-  41676829: ($0, $1, $2) => {
+  41714621: ($0, $1, $2) => {
     const d = Module.bridgeOutputs[Number($0)];
     if (d) {
       stringToUTF8(d.deviceId, Number($1), 512);
       stringToUTF8(d.label || "Audio output " + (Number($0) + 1), Number($2), 512);
     }
   },
-  41677007: $0 => {
+  41714799: $0 => {
     const ctx = Module.ueAudioContext;
     const id = UTF8ToString(Number($0));
     if (ctx?.setSinkId) {
@@ -7992,29 +7992,29 @@ var ASM_CONSTS = {
       ctx.setSinkId(id).then(() => Module.bridgeSinks.set(id, ctx)).catch(() => Module.bridgeSinks.delete(id));
     }
   },
-  41677267: $0 => {
+  41715059: $0 => {
     const ctx = Module.bridgeSinks?.get(UTF8ToString(Number($0)));
     return ctx && ctx.state !== "closed" ? 1 : 0;
   },
-  41677380: () => {
+  41715172: () => {
     Module.removeBridgeBrowserControls?.();
   },
-  41677425: () => {
+  41715217: () => {
     Module.bridgeBrowserControlsUpdate?.([]);
     Module.bridgeBrowserControlsReceipt?.("");
   },
-  41677514: $0 => {
+  41715306: $0 => {
     Module.bridgeBrowserControlsUpdate?.(JSON.parse(UTF8ToString(Number($0))));
   },
-  41677595: $0 => {
+  41715387: $0 => {
     Module.bridgeBrowserControlsReceipt?.(UTF8ToString(Number($0)));
   },
-  41677665: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
-  41677728: () => {
+  41715457: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
+  41715520: () => {
     const button = document.getElementById("bridge-fullscreen");
     return button ? Math.ceil(innerWidth - button.getBoundingClientRect().left) : 0;
   },
-  41677874: ($0, $1, $2) => {
+  41715666: ($0, $1, $2) => {
     try {
       const stored = JSON.parse(localStorage.getItem(UTF8ToString(Number($0))));
       if (!Array.isArray(stored) || stored.length !== 6 || typeof stored[5] !== "string") return 0;
@@ -8028,12 +8028,12 @@ var ASM_CONSTS = {
       return 0;
     }
   },
-  41678281: ($0, $1, $2, $3, $4, $5, $6) => {
+  41716073: ($0, $1, $2, $3, $4, $5, $6) => {
     try {
       localStorage.setItem(UTF8ToString(Number($0)), JSON.stringify([ $1, $2, $3, $4, $5, UTF8ToString(Number($6)) ]));
     } catch (error) {}
   },
-  41678424: () => {
+  41716216: () => {
     (function() {
       if (document.getElementById("bridge-accessible-controls")) {
         return;
@@ -8247,26 +8247,26 @@ var ASM_CONSTS = {
       document.body.prepend(frame);
     })();
   },
-  41685611: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
-  41685709: () => {
+  41723403: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
+  41723501: () => {
     navigator.mediaDevices.selectAudioOutput().then(d => {
       Module.bridgeOutputs = [ d ];
     }).catch(() => {});
   },
-  41685816: $0 => {
+  41723608: $0 => {
     Module.setBridgeBrowserControls?.(!!$0);
   },
-  41685862: () => {
+  41723654: () => {
     const route = new URLSearchParams(location.search).get("phoenixLobby");
     if (!route || !route.startsWith("/") || route.split("/").slice(1).some(part => !/^[a-zA-Z0-9_-]*$/.test(part))) {
       return 0n;
     }
     return stringToNewUTF8(location.origin + (route.endsWith("/") ? route.slice(0, -1) : route));
   },
-  41686158: $0 => {
+  41723950: $0 => {
     document.getElementById("phoenix-lobby-input-" + $0)?.remove();
   },
-  41686227: ($0, $1) => {
+  41724019: ($0, $1) => {
     (function() {
       const id = $0;
       const maxSaveBytes = $1;
@@ -8310,10 +8310,10 @@ var ASM_CONSTS = {
       input.click();
     })();
   },
-  41687239: $0 => {
+  41725031: $0 => {
     window.open(UTF8ToString(Number($0)), "_blank", "noopener");
   },
-  41687303: () => {
+  41725095: () => {
     try {
       const Ua = navigator.userAgent || "";
       const Touch = navigator.maxTouchPoints || 0;
@@ -13844,6 +13844,28 @@ function invoke_vjjjf(index, a1, a2, a3, a4) {
   }
 }
 
+function invoke_djj(index, a1, a2) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))(a1, a2);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vjiijjj(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_vjiij(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
@@ -13949,28 +13971,6 @@ function invoke_ijf(index, a1, a2) {
   var sp = stackSave();
   try {
     return getWasmTableEntry(Number(index))(a1, a2);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_djj(index, a1, a2) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_vjiijjj(index, a1, a2, a3, a4, a5, a6) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
   } catch (e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
