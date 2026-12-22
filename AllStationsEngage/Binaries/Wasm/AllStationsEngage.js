@@ -7233,7 +7233,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  41786102: () => {
+  41740214: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7243,14 +7243,14 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41786337: $0 => {
+  41740449: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-ensure", {
       detail: {
         context: UTF8ToString(Number($0))
       }
     }));
   },
-  41786503: ($0, $1, $2) => {
+  41740615: ($0, $1, $2) => {
     var Base = Number($0);
     Module["ueCrash"] = ({
       base: Base,
@@ -7267,7 +7267,7 @@ var ASM_CONSTS = {
       }
     });
   },
-  41786860: () => {
+  41740972: () => {
     if (typeof document === "undefined") return 0;
     var Meta = function(Name) {
       var Element = document.getElementsByName(Name)[0];
@@ -7275,11 +7275,11 @@ var ASM_CONSTS = {
     };
     return Meta("ue-crash-url") && Meta("ue-crash-ensures") === "1" && Meta("ue-crash-consent") === "always" ? 1 : 0;
   },
-  41787160: () => {
+  41741272: () => {
     var Hz = (typeof globalThis !== "undefined" && globalThis["ueDisplayHz"]) ? Number(globalThis["ueDisplayHz"]) : 0;
     return (Hz > 0 && Hz < 1e3) ? Math.round(Hz) : 0;
   },
-  41787330: $0 => {
+  41741442: $0 => {
     var url = UTF8ToString($0);
     var w = null;
     try {
@@ -7303,7 +7303,7 @@ var ASM_CONSTS = {
     } catch (e) {}
     return 2;
   },
-  41787625: $0 => {
+  41741737: $0 => {
     if (typeof BroadcastChannel === "undefined" || typeof location === "undefined") return;
     var Name = "ue-io-" + $0;
     var Page = String(location.href).split("#")[0];
@@ -7329,7 +7329,7 @@ var ASM_CONSTS = {
     Tell();
     if (Container) Container.addEventListener("controllerchange", Tell);
   },
-  41788351: $0 => {
+  41742463: $0 => {
     if (typeof document === "undefined" || typeof wasmMemory === "undefined") return;
     var Hidden = $0;
     var Tell = function() {
@@ -7338,7 +7338,7 @@ var ASM_CONSTS = {
     Tell();
     document.addEventListener("visibilitychange", Tell);
   },
-  41788631: () => {
+  41742743: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7348,20 +7348,20 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41788856: () => {
+  41742968: () => {
     var Fixed = Module["ueFixedMemory"];
     return (Fixed && Fixed["memory"] === wasmMemory && Number.isInteger(Fixed["pages"]) && Fixed["pages"] >= 1) ? Fixed["pages"] : 0;
   },
-  41789027: () => performance.now(),
-  41789057: $0 => {
+  41743139: () => performance.now(),
+  41743169: $0 => {
     globalThis["ueLogFile"] = UTF8ToString(Number($0));
   },
-  41789113: () => {
+  41743225: () => {
     var Agent = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
     return Agent.indexOf("Firefox") < 0 ? 1 : 0;
   },
-  41789260: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
-  41789323: () => {
+  41743372: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
+  41743435: () => {
     var U = navigator.userAgent;
     var Apple = typeof navigator.vendor === "string" && navigator.vendor.indexOf("Apple") === 0;
     if (!Apple && (U.indexOf("AppleWebKit") < 0 || U.indexOf("Chrome") >= 0)) return -1;
@@ -7373,14 +7373,14 @@ var ASM_CONSTS = {
     if (Safari > Major) Major = Safari;
     return Major;
   },
-  41789807: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
-  41789909: () => {
+  41743919: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
+  41744021: () => {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("ue-first-canvas-frame"));
   },
-  41790006: $0 => {
+  41744118: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0)));
   },
-  41790126: ($0, $1, $2, $3) => {
+  41744238: ($0, $1, $2, $3) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7390,7 +7390,7 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41790320: ($0, $1) => {
+  41744432: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7398,14 +7398,14 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41790471: $0 => {
+  41744583: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-hold", {
       detail: {
         capMs: $0
       }
     }));
   },
-  41790611: ($0, $1) => {
+  41744723: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-settled", {
       detail: {
         heldMs: $0,
@@ -7413,27 +7413,27 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41790781: ($0, $1) => {
+  41744893: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0), {
       detail: {
         fraction: $1
       }
     }));
   },
-  41790931: $0 => {
+  41745043: $0 => {
     if (typeof document !== "undefined") {
       var Title = document.title;
       var Open = Title.lastIndexOf(" (");
       document.title = (Open >= 0 && Title.endsWith(")") ? Title.substring(0, Open) : Title) + " (" + UTF8ToString($0) + ")";
     }
   },
-  41791160: () => {
+  41745272: () => {
     const key = "phoenix.lobby.snapshot";
     const save = sessionStorage.getItem(key);
     sessionStorage.removeItem(key);
     return save ? stringToNewUTF8(save) : 0n;
   },
-  41791318: ($0, $1) => {
+  41745430: ($0, $1) => {
     const text = UTF8ToString(Number($0));
     const name = UTF8ToString(Number($1));
     const link = document.createElement("a");
@@ -7447,7 +7447,7 @@ var ASM_CONSTS = {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   },
-  41791669: ($0, $1, $2, $3, $4) => {
+  41745781: ($0, $1, $2, $3, $4) => {
     (function() {
       const id = $0 >>> 0;
       const url = UTF8ToString(Number($1));
@@ -7535,8 +7535,8 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41793605: () => navigator.onLine ? 1 : 0,
-  41793641: ($0, $1, $2, $3) => {
+  41747717: () => navigator.onLine ? 1 : 0,
+  41747753: ($0, $1, $2, $3) => {
     (function() {
       const id = $0, url = UTF8ToString(Number($1)), hello = JSON.parse(UTF8ToString(Number($2))), force = !!$3;
       const all = Module.phoenixLinks || (Module.phoenixLinks = {});
@@ -7748,7 +7748,7 @@ var ASM_CONSTS = {
       bind();
     })();
   },
-  41796980: ($0, $1) => {
+  41751092: ($0, $1) => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s && !s.closed) {
@@ -7756,7 +7756,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41797119: $0 => {
+  41751231: $0 => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s) {
@@ -7772,7 +7772,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41797363: $0 => {
+  41751475: $0 => {
     (function() {
       const requests = Module.phoenixHttpRequests;
       const entry = requests?.get($0 >>> 0);
@@ -7784,7 +7784,7 @@ var ASM_CONSTS = {
       entry.controller?.abort();
     })();
   },
-  41797575: $0 => {
+  41751687: $0 => {
     (function() {
       const id = $0 >>> 0;
       const stores = Module.phoenixStores;
@@ -7804,7 +7804,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41797854: ($0, $1) => {
+  41751966: ($0, $1) => {
     (function() {
       const id = $0 >>> 0, key = UTF8ToString(Number($1));
       const stores = Module.phoenixStores ||= Object.create(null);
@@ -7868,7 +7868,7 @@ var ASM_CONSTS = {
       }).catch(() => emit(false, "Browser storage could not open"));
     })();
   },
-  41799391: ($0, $1, $2, $3) => {
+  41753503: ($0, $1, $2, $3) => {
     (function() {
       const id = $0 >>> 0, low = $1 >>> 0, high = $2 >>> 0;
       const state = Module.phoenixStores?.[id];
@@ -7922,7 +7922,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41800528: () => {
+  41754640: () => {
     (function() {
       if (!navigator.wakeLock || Module.bridgeReleaseScreen) {
         return;
@@ -7963,12 +7963,12 @@ var ASM_CONSTS = {
       acquire();
     })();
   },
-  41801443: () => {
+  41755555: () => {
     if (Module.bridgeReleaseScreen) {
       Module.bridgeReleaseScreen();
     }
   },
-  41801513: () => {
+  41755625: () => {
     if (!Module.ueAudioContext?.setSinkId || !navigator.mediaDevices?.enumerateDevices) return 0;
     navigator.mediaDevices.enumerateDevices().then(list => {
       Module.bridgeOutputs = list.filter(d => d.kind === "audiooutput" && d.deviceId && d.deviceId !== "default");
@@ -7977,14 +7977,14 @@ var ASM_CONSTS = {
     });
     return (Module.bridgeOutputs || []).length;
   },
-  41801869: ($0, $1, $2) => {
+  41755981: ($0, $1, $2) => {
     const d = Module.bridgeOutputs[Number($0)];
     if (d) {
       stringToUTF8(d.deviceId, Number($1), 512);
       stringToUTF8(d.label || "Audio output " + (Number($0) + 1), Number($2), 512);
     }
   },
-  41802047: $0 => {
+  41756159: $0 => {
     const ctx = Module.ueAudioContext;
     const id = UTF8ToString(Number($0));
     if (ctx?.setSinkId) {
@@ -7992,29 +7992,54 @@ var ASM_CONSTS = {
       ctx.setSinkId(id).then(() => Module.bridgeSinks.set(id, ctx)).catch(() => Module.bridgeSinks.delete(id));
     }
   },
-  41802307: $0 => {
+  41756419: $0 => {
     const ctx = Module.bridgeSinks?.get(UTF8ToString(Number($0)));
     return ctx && ctx.state !== "closed" ? 1 : 0;
   },
-  41802420: () => {
-    Module.removeBridgeBrowserControls?.();
-  },
-  41802465: () => {
-    Module.bridgeBrowserControlsUpdate?.([]);
-    Module.bridgeBrowserControlsReceipt?.("");
-  },
-  41802554: $0 => {
-    Module.bridgeBrowserControlsUpdate?.(JSON.parse(UTF8ToString(Number($0))));
-  },
-  41802635: $0 => {
-    Module.bridgeBrowserControlsReceipt?.(UTF8ToString(Number($0)));
-  },
-  41802705: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
-  41802768: () => {
+  41756532: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
+  41756595: () => {
     const button = document.getElementById("bridge-fullscreen");
     return button ? Math.ceil(innerWidth - button.getBoundingClientRect().left) : 0;
   },
-  41802914: () => {
+  41756741: ($0, $1, $2) => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(UTF8ToString(Number($0))));
+      if (!Array.isArray(stored) || stored.length !== 6 || typeof stored[5] !== "string") return 0;
+      for (let i = 0; i < 5; ++i) {
+        if (!Number.isFinite(stored[i]) || stored[i] < 0 || stored[i] > 1) return 0;
+        (growMemViews(), HEAPF32)[Number($1) / 4 + i >>> 0] = stored[i];
+      }
+      stringToUTF8(stored[5], Number($2), 512);
+      return 1;
+    } catch (error) {
+      return 0;
+    }
+  },
+  41757148: ($0, $1, $2, $3, $4, $5, $6) => {
+    try {
+      localStorage.setItem(UTF8ToString(Number($0)), JSON.stringify([ $1, $2, $3, $4, $5, UTF8ToString(Number($6)) ]));
+    } catch (error) {}
+  },
+  41757291: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
+  41757389: () => {
+    navigator.mediaDevices.selectAudioOutput().then(d => {
+      Module.bridgeOutputs = [ d ];
+    }).catch(() => {});
+  },
+  41757496: () => {
+    Module.removeBridgeBrowserControls?.();
+  },
+  41757541: () => {
+    Module.bridgeBrowserControlsUpdate?.([]);
+    Module.bridgeBrowserControlsReceipt?.("");
+  },
+  41757630: $0 => {
+    Module.bridgeBrowserControlsUpdate?.(JSON.parse(UTF8ToString(Number($0))));
+  },
+  41757711: $0 => {
+    Module.bridgeBrowserControlsReceipt?.(UTF8ToString(Number($0)));
+  },
+  41757781: () => {
     (function() {
       if (document.getElementById("bridge-accessible-controls")) {
         return;
@@ -8097,7 +8122,13 @@ var ASM_CONSTS = {
           toggle.textContent = open ? "Hide accessible controls" : "Accessible controls";
           frame.style.width = open ? "min(390px, 94vw)" : "220px";
           frame.style.height = open ? "min(640px, 85vh)" : "58px";
-          toggle.focus();
+          if (open) {
+            toggle.focus();
+          } else {
+            document.getElementById("canvas")?.focus({
+              preventScroll: true
+            });
+          }
           revealShortcut();
           _BridgeBrowserControlsToggle(open ? 1 : 0);
           if (!open) {
@@ -8113,7 +8144,6 @@ var ASM_CONSTS = {
         doc.addEventListener("keydown", event => {
           if (event.key === "Escape" && !controls.hidden) {
             show(false);
-            toggle.focus();
           }
         });
         frame.contentWindow.addEventListener("blur", () => held.clear());
@@ -8228,53 +8258,33 @@ var ASM_CONSTS = {
       document.body.prepend(frame);
     })();
   },
-  41810101: $0 => {
+  41765039: $0 => {
     Module.setBridgeBrowserControls?.(!!$0);
   },
-  41810147: ($0, $1, $2) => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(UTF8ToString(Number($0))));
-      if (!Array.isArray(stored) || stored.length !== 6 || typeof stored[5] !== "string") return 0;
-      for (let i = 0; i < 5; ++i) {
-        if (!Number.isFinite(stored[i]) || stored[i] < 0 || stored[i] > 1) return 0;
-        (growMemViews(), HEAPF32)[Number($1) / 4 + i >>> 0] = stored[i];
-      }
-      stringToUTF8(stored[5], Number($2), 512);
-      return 1;
-    } catch (error) {
-      return 0;
-    }
-  },
-  41810554: ($0, $1, $2, $3, $4, $5, $6) => {
-    try {
-      localStorage.setItem(UTF8ToString(Number($0)), JSON.stringify([ $1, $2, $3, $4, $5, UTF8ToString(Number($6)) ]));
-    } catch (error) {}
-  },
-  41810697: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
-  41810795: () => {
-    navigator.mediaDevices.selectAudioOutput().then(d => {
-      Module.bridgeOutputs = [ d ];
-    }).catch(() => {});
-  },
-  41810902: $0 => {
-    if (window.bridgeTravel) {
-      window.bridgeTravel(UTF8ToString(Number($0)));
-    }
-  },
-  41810982: () => {
-    if (window.bridgeTravel) {
-      window.bridgeTravel("station");
-    }
-  },
-  41811047: () => {
+  41765085: () => {
     if (window.bridgeTravel) {
       window.bridgeTravel(null);
     }
   },
-  41811107: $0 => {
+  41765145: $0 => {
+    if (window.bridgeTravel) {
+      window.bridgeTravel(UTF8ToString(Number($0)));
+    }
+  },
+  41765225: () => {
+    if (window.bridgeTravel) {
+      window.bridgeTravel("station");
+    }
+  },
+  41765290: () => {
+    if (window.bridgeTravel) {
+      window.bridgeTravel(null);
+    }
+  },
+  41765350: $0 => {
     document.getElementById("phoenix-lobby-input-" + $0)?.remove();
   },
-  41811176: ($0, $1) => {
+  41765419: ($0, $1) => {
     (function() {
       const id = $0;
       const maxSaveBytes = $1;
@@ -8318,22 +8328,17 @@ var ASM_CONSTS = {
       input.click();
     })();
   },
-  41812188: $0 => {
+  41766431: $0 => {
     window.open(UTF8ToString(Number($0)), "_blank", "noopener");
   },
-  41812252: () => {
+  41766495: () => {
     const route = new URLSearchParams(location.search).get("phoenixLobby");
     if (!route || !route.startsWith("/") || route.split("/").slice(1).some(part => !/^[a-zA-Z0-9_-]*$/.test(part))) {
       return 0n;
     }
     return stringToNewUTF8(location.origin + (route.endsWith("/") ? route.slice(0, -1) : route));
   },
-  41812548: () => {
-    if (window.bridgeTravel) {
-      window.bridgeTravel(null);
-    }
-  },
-  41812608: () => {
+  41766791: () => {
     try {
       const Ua = navigator.userAgent || "";
       const Touch = navigator.maxTouchPoints || 0;
@@ -12811,7 +12816,6 @@ function assignWasmImports() {
     /** @export */ invoke_ijjiij,
     /** @export */ invoke_ijjiijj,
     /** @export */ invoke_ijjij,
-    /** @export */ invoke_ijjiji,
     /** @export */ invoke_ijjijijjjjjj,
     /** @export */ invoke_ijjijj,
     /** @export */ invoke_ijjj,
@@ -12890,7 +12894,6 @@ function assignWasmImports() {
     /** @export */ invoke_vjjjj,
     /** @export */ invoke_vjjjji,
     /** @export */ invoke_vjjjjii,
-    /** @export */ invoke_vjjjjiiijjjjjjj,
     /** @export */ invoke_vjjjjj,
     /** @export */ invoke_vjjjjjj,
     /** @export */ invoke_vjjjjjjj,
@@ -13500,106 +13503,6 @@ function invoke_ijjii(index, a1, a2, a3, a4) {
   }
 }
 
-function invoke_ijjiji(index, a1, a2, a3, a4, a5) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_vjjjjiiijjjjjjj(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_jjjdji(index, a1, a2, a3, a4, a5) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-    return 0n;
-  }
-}
-
-function invoke_ijjiijj(index, a1, a2, a3, a4, a5, a6) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_ijjjjj(index, a1, a2, a3, a4, a5) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_ijijj(index, a1, a2, a3, a4) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_vjjjjj(index, a1, a2, a3, a4, a5) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_viij(index, a1, a2, a3) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_ijjjjjj(index, a1, a2, a3, a4, a5, a6) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
 function invoke_vjjii(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
@@ -13723,6 +13626,62 @@ function invoke_vjjjji(index, a1, a2, a3, a4, a5) {
   }
 }
 
+function invoke_vjjjjj(index, a1, a2, a3, a4, a5) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_jjjdji(index, a1, a2, a3, a4, a5) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+    return 0n;
+  }
+}
+
+function invoke_vjjjjii(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_d(index) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))();
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vjjdi(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_ijijjij(index, a1, a2, a3, a4, a5, a6) {
   var sp = stackSave();
   try {
@@ -13738,17 +13697,6 @@ function invoke_vjjjf(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
     getWasmTableEntry(Number(index))(a1, a2, a3, a4);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_d(index) {
-  var sp = stackSave();
-  try {
-    return getWasmTableEntry(Number(index))();
   } catch (e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -13846,6 +13794,17 @@ function invoke_vjijjj(index, a1, a2, a3, a4, a5) {
   }
 }
 
+function invoke_ijiiji(index, a1, a2, a3, a4, a5) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
 function invoke_jjijj(index, a1, a2, a3, a4) {
   var sp = stackSave();
   try {
@@ -13855,17 +13814,6 @@ function invoke_jjijj(index, a1, a2, a3, a4) {
     if (!(e instanceof EmscriptenEH)) throw e;
     _setThrew(1, 0);
     return 0n;
-  }
-}
-
-function invoke_vjjif(index, a1, a2, a3, a4) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
   }
 }
 
@@ -14001,10 +13949,10 @@ function invoke_vjjiiij(index, a1, a2, a3, a4, a5, a6) {
   }
 }
 
-function invoke_vjjjjii(index, a1, a2, a3, a4, a5, a6) {
+function invoke_ijjiijj(index, a1, a2, a3, a4, a5, a6) {
   var sp = stackSave();
   try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
+    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
   } catch (e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
@@ -14012,21 +13960,54 @@ function invoke_vjjjjii(index, a1, a2, a3, a4, a5, a6) {
   }
 }
 
-function invoke_vjjdi(index, a1, a2, a3, a4) {
-  var sp = stackSave();
-  try {
-    getWasmTableEntry(Number(index))(a1, a2, a3, a4);
-  } catch (e) {
-    stackRestore(sp);
-    if (!(e instanceof EmscriptenEH)) throw e;
-    _setThrew(1, 0);
-  }
-}
-
-function invoke_ijiiji(index, a1, a2, a3, a4, a5) {
+function invoke_ijjjjj(index, a1, a2, a3, a4, a5) {
   var sp = stackSave();
   try {
     return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_ijijj(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))(a1, a2, a3, a4);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_viij(index, a1, a2, a3) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_ijjjjjj(index, a1, a2, a3, a4, a5, a6) {
+  var sp = stackSave();
+  try {
+    return getWasmTableEntry(Number(index))(a1, a2, a3, a4, a5, a6);
+  } catch (e) {
+    stackRestore(sp);
+    if (!(e instanceof EmscriptenEH)) throw e;
+    _setThrew(1, 0);
+  }
+}
+
+function invoke_vjjif(index, a1, a2, a3, a4) {
+  var sp = stackSave();
+  try {
+    getWasmTableEntry(Number(index))(a1, a2, a3, a4);
   } catch (e) {
     stackRestore(sp);
     if (!(e instanceof EmscriptenEH)) throw e;
