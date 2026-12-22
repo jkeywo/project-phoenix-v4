@@ -568,7 +568,7 @@ async function prefetch(clientId) {
   if (stoppedPages.has(clientId)) return;   // (stopLoads)
   const map = await manifestFor(clientId);
   const rank = (url) => url.endsWith('.wasm') ? 0 : url.endsWith('.js') ? 1 : url.endsWith('.pak') ? 2 : url.endsWith('.utoc') ? 3 : url.includes('/global.') ? 4 : 5;
-  const wanted = [...map.entries()]
+  const wanted = [...map.entries()].filter(([, e]) => !e.bridgePages)
     .filter(([url, entry]) => /\/Binaries\/Wasm\/[^/]+\.(js|wasm)$/.test(url) || /\/Content\/Paks\//.test(url) || (WAVES && entry.wave !== undefined))
     .sort((a, b) => rank(a[0]) - rank(b[0]));
   // the game's script and wasm first, alone, so a slow link spends its bandwidth on what the engine needs to start
@@ -2322,6 +2322,7 @@ self.addEventListener('fetch', (event) => {
       return new Response(null, { status: 200, headers: headers(typeOf(url), { 'Content-Length': String(entry.size) }) });
     }
     const range = request.headers.get('Range');
+    if (entry.bridgePages && range) return bridgeRead(entry, range, request.signal);
     // (an open that fails because the data cache went off meanwhile (openStore) reads from the network, as an unlisted file
     // does; any other failed open fails the read, as before: a listed code file is never handed over unchecked)
     const cache = await openCache().catch((e) => { if (killed) return null; throw e; });
@@ -2431,3 +2432,62 @@ self.addEventListener('fetch', (event) => {
     return response;
   }));
 });
+
+// Appended to Unreal's service worker. Use the page-bound catalogue, including
+// after a worker restart, so two builds can be playing on the same origin.
+const bridgePending = new Map();
+
+async function bridgePage(key, length) {
+    if (!/^[a-f0-9]{64}$/.test(key)) throw new Error("Invalid PAK page");
+    const url = new URL("bridge-pages/" + key + ".bin", self.registration.scope).href;
+    if (!bridgePending.has(key)) {
+        const read = async () => {
+            const cache = await caches.open("phoenix-pages:" + self.registration.scope).catch(() => null);
+            const cached = cache && await cache.match(url).catch(() => null);
+            for (let attempt = cached ? -1 : 0; attempt < 2; ++attempt) {
+                try {
+                    const response = attempt < 0 ? cached : await fetch(url, {
+                        cache: attempt ? "reload" : "default", signal: AbortSignal.timeout(30000)
+                    });
+                    if (response.status !== 200) continue;
+                    const bytes = await response.arrayBuffer();
+                    if (bytes.byteLength !== length) continue;
+                    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+                    if (Array.from(hash, n => n.toString(16).padStart(2, "0")).join("") !== key) continue;
+                    if (cache && attempt >= 0) await cache.put(url, new Response(bytes)).catch(() => {});
+                    return new Uint8Array(bytes);
+                } catch (error) {
+                    if (attempt === 1) throw error;
+                }
+            }
+            throw new Error("Missing or damaged game content: " + key);
+        };
+        bridgePending.set(key, read().finally(() => bridgePending.delete(key)));
+    }
+    return bridgePending.get(key);
+}
+
+async function bridgeRead(entry, range, signal) {
+    const match = /^bytes=(\d+)-(\d*)$/.exec(range);
+    const first = match ? Number(match[1]) : entry.size;
+    const last = Math.min(match && match[2] ? Number(match[2]) : entry.size - 1, entry.size - 1);
+    if (first > last) return new Response(null, {status: 416, headers: {"Content-Range": "bytes */" + entry.size}});
+    const size = entry.bridgePageSize;
+    const parts = [];
+    // Bound concurrency even for an open-ended read. Abandoned callers stop
+    // scheduling pages without cancelling another tab's shared transfer.
+    for (let i = Math.floor(first / size); i <= Math.floor(last / size); i += 6) {
+        if (signal.aborted) throw new DOMException("Cancelled", "AbortError");
+        const batch = [];
+        for (let j = i; j < i + 6 && j <= Math.floor(last / size); ++j) {
+            const start = j * size;
+            batch.push(bridgePage(entry.bridgePages[j], Math.min(size, entry.size - start))
+                .then(bytes => bytes.subarray(Math.max(0, first - start), last - start + 1)));
+        }
+        parts.push(...await Promise.all(batch));
+    }
+    return new Response(new Blob(parts), {status: 206, headers: {
+        "Content-Type": "application/octet-stream", "Accept-Ranges": "bytes",
+        "Content-Length": String(last - first + 1), "Content-Range": "bytes " + first + "-" + last + "/" + entry.size
+    }});
+}

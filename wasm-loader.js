@@ -878,7 +878,7 @@ if (await ensurePagesIsolation()) return;
   // A tier's start files (its shader container below Content/TierPaks, its loose global shaders and pipeline list: sw.js
   // tierStartFiles) are counted once the page has picked that tier (countTier): the worker loads them with the start-up data, and
   // no other tier's
-  const late = (f) => !!f.late;
+  const late = (f) => !!f.late || !!f.bridgePages;
   window.ueStageFiles = files.filter((f) => /\/Binaries\/Wasm\//.test(f.url)).map((f) => ({ url: f.url, sha1: f.sha1 }));   // for error reports
   const needed = files.filter(f => (/\/Binaries\/Wasm\/[^/]+\.(js|wasm)$/.test(f.url) || /\/Content\/Paks\//.test(f.url)) && !late(f));
   const wire = f => f.br || f.size;
