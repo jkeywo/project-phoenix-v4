@@ -7233,7 +7233,7 @@ function checkIncomingModuleAPI() {
 }
 
 var ASM_CONSTS = {
-  41698854: () => {
+  41701414: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7243,14 +7243,14 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41699089: $0 => {
+  41701649: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-ensure", {
       detail: {
         context: UTF8ToString(Number($0))
       }
     }));
   },
-  41699255: ($0, $1, $2) => {
+  41701815: ($0, $1, $2) => {
     var Base = Number($0);
     Module["ueCrash"] = ({
       base: Base,
@@ -7267,7 +7267,7 @@ var ASM_CONSTS = {
       }
     });
   },
-  41699612: () => {
+  41702172: () => {
     if (typeof document === "undefined") return 0;
     var Meta = function(Name) {
       var Element = document.getElementsByName(Name)[0];
@@ -7275,11 +7275,11 @@ var ASM_CONSTS = {
     };
     return Meta("ue-crash-url") && Meta("ue-crash-ensures") === "1" && Meta("ue-crash-consent") === "always" ? 1 : 0;
   },
-  41699912: () => {
+  41702472: () => {
     var Hz = (typeof globalThis !== "undefined" && globalThis["ueDisplayHz"]) ? Number(globalThis["ueDisplayHz"]) : 0;
     return (Hz > 0 && Hz < 1e3) ? Math.round(Hz) : 0;
   },
-  41700082: $0 => {
+  41702642: $0 => {
     var url = UTF8ToString($0);
     var w = null;
     try {
@@ -7303,7 +7303,7 @@ var ASM_CONSTS = {
     } catch (e) {}
     return 2;
   },
-  41700377: $0 => {
+  41702937: $0 => {
     if (typeof BroadcastChannel === "undefined" || typeof location === "undefined") return;
     var Name = "ue-io-" + $0;
     var Page = String(location.href).split("#")[0];
@@ -7329,7 +7329,7 @@ var ASM_CONSTS = {
     Tell();
     if (Container) Container.addEventListener("controllerchange", Tell);
   },
-  41701103: $0 => {
+  41703663: $0 => {
     if (typeof document === "undefined" || typeof wasmMemory === "undefined") return;
     var Hidden = $0;
     var Tell = function() {
@@ -7338,7 +7338,7 @@ var ASM_CONSTS = {
     Tell();
     document.addEventListener("visibilitychange", Tell);
   },
-  41701383: () => {
+  41703943: () => {
     if (typeof window !== "undefined" && window.dispatchEvent) {
       window.dispatchEvent(new CustomEvent("ue-error", {
         detail: {
@@ -7348,20 +7348,20 @@ var ASM_CONSTS = {
       }));
     }
   },
-  41701608: () => {
+  41704168: () => {
     var Fixed = Module["ueFixedMemory"];
     return (Fixed && Fixed["memory"] === wasmMemory && Number.isInteger(Fixed["pages"]) && Fixed["pages"] >= 1) ? Fixed["pages"] : 0;
   },
-  41701779: () => performance.now(),
-  41701809: $0 => {
+  41704339: () => performance.now(),
+  41704369: $0 => {
     globalThis["ueLogFile"] = UTF8ToString(Number($0));
   },
-  41701865: () => {
+  41704425: () => {
     var Agent = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
     return Agent.indexOf("Firefox") < 0 ? 1 : 0;
   },
-  41702012: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
-  41702075: () => {
+  41704572: () => navigator.userAgent.indexOf("Firefox") < 0 ? 1 : 0,
+  41704635: () => {
     var U = navigator.userAgent;
     var Apple = typeof navigator.vendor === "string" && navigator.vendor.indexOf("Apple") === 0;
     if (!Apple && (U.indexOf("AppleWebKit") < 0 || U.indexOf("Chrome") >= 0)) return -1;
@@ -7373,14 +7373,14 @@ var ASM_CONSTS = {
     if (Safari > Major) Major = Safari;
     return Major;
   },
-  41702559: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
-  41702661: () => {
+  41705119: () => (typeof navigator !== "undefined" && navigator.deviceMemory) ? navigator.deviceMemory : 0,
+  41705221: () => {
     if (typeof window !== "undefined") window.dispatchEvent(new Event("ue-first-canvas-frame"));
   },
-  41702758: $0 => {
+  41705318: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0)));
   },
-  41702878: ($0, $1, $2, $3) => {
+  41705438: ($0, $1, $2, $3) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7390,7 +7390,7 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41703072: ($0, $1) => {
+  41705632: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-exit", {
       detail: {
         code: $0,
@@ -7398,14 +7398,14 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41703223: $0 => {
+  41705783: $0 => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-hold", {
       detail: {
         capMs: $0
       }
     }));
   },
-  41703363: ($0, $1) => {
+  41705923: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent("ue-settled", {
       detail: {
         heldMs: $0,
@@ -7413,27 +7413,27 @@ var ASM_CONSTS = {
       }
     }));
   },
-  41703533: ($0, $1) => {
+  41706093: ($0, $1) => {
     if (typeof window !== "undefined" && window.dispatchEvent) window.dispatchEvent(new CustomEvent(UTF8ToString($0), {
       detail: {
         fraction: $1
       }
     }));
   },
-  41703683: $0 => {
+  41706243: $0 => {
     if (typeof document !== "undefined") {
       var Title = document.title;
       var Open = Title.lastIndexOf(" (");
       document.title = (Open >= 0 && Title.endsWith(")") ? Title.substring(0, Open) : Title) + " (" + UTF8ToString($0) + ")";
     }
   },
-  41703912: () => {
+  41706472: () => {
     const key = "phoenix.lobby.snapshot";
     const save = sessionStorage.getItem(key);
     sessionStorage.removeItem(key);
     return save ? stringToNewUTF8(save) : 0n;
   },
-  41704070: ($0, $1) => {
+  41706630: ($0, $1) => {
     const text = UTF8ToString(Number($0));
     const name = UTF8ToString(Number($1));
     const link = document.createElement("a");
@@ -7447,7 +7447,7 @@ var ASM_CONSTS = {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1e3);
   },
-  41704421: ($0, $1, $2, $3, $4) => {
+  41706981: ($0, $1, $2, $3, $4) => {
     (function() {
       const id = $0 >>> 0;
       const url = UTF8ToString(Number($1));
@@ -7535,7 +7535,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41706357: () => {
+  41708917: () => {
     (function() {
       if (!navigator.wakeLock || Module.bridgeReleaseScreen) {
         return;
@@ -7576,13 +7576,13 @@ var ASM_CONSTS = {
       acquire();
     })();
   },
-  41707272: () => {
+  41709832: () => {
     if (Module.bridgeReleaseScreen) {
       Module.bridgeReleaseScreen();
     }
   },
-  41707342: () => navigator.onLine ? 1 : 0,
-  41707378: ($0, $1, $2, $3) => {
+  41709902: () => navigator.onLine ? 1 : 0,
+  41709938: ($0, $1, $2, $3) => {
     (function() {
       const id = $0, url = UTF8ToString(Number($1)), hello = JSON.parse(UTF8ToString(Number($2))), force = !!$3;
       const all = Module.phoenixLinks || (Module.phoenixLinks = {});
@@ -7794,7 +7794,7 @@ var ASM_CONSTS = {
       bind();
     })();
   },
-  41710717: ($0, $1) => {
+  41713277: ($0, $1) => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s && !s.closed) {
@@ -7802,7 +7802,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41710856: $0 => {
+  41713416: $0 => {
     (function() {
       const s = Module.phoenixLinks && Module.phoenixLinks[$0];
       if (s) {
@@ -7818,7 +7818,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41711100: $0 => {
+  41713660: $0 => {
     (function() {
       const requests = Module.phoenixHttpRequests;
       const entry = requests?.get($0 >>> 0);
@@ -7830,7 +7830,7 @@ var ASM_CONSTS = {
       entry.controller?.abort();
     })();
   },
-  41711312: $0 => {
+  41713872: $0 => {
     (function() {
       const id = $0 >>> 0;
       const stores = Module.phoenixStores;
@@ -7850,7 +7850,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41711591: ($0, $1) => {
+  41714151: ($0, $1) => {
     (function() {
       const id = $0 >>> 0, key = UTF8ToString(Number($1));
       const stores = Module.phoenixStores ||= Object.create(null);
@@ -7914,7 +7914,7 @@ var ASM_CONSTS = {
       }).catch(() => emit(false, "Browser storage could not open"));
     })();
   },
-  41713128: ($0, $1, $2, $3) => {
+  41715688: ($0, $1, $2, $3) => {
     (function() {
       const id = $0 >>> 0, low = $1 >>> 0, high = $2 >>> 0;
       const state = Module.phoenixStores?.[id];
@@ -7968,7 +7968,7 @@ var ASM_CONSTS = {
       }
     })();
   },
-  41714265: () => {
+  41716825: () => {
     if (!Module.ueAudioContext?.setSinkId || !navigator.mediaDevices?.enumerateDevices) return 0;
     navigator.mediaDevices.enumerateDevices().then(list => {
       Module.bridgeOutputs = list.filter(d => d.kind === "audiooutput" && d.deviceId && d.deviceId !== "default");
@@ -7977,14 +7977,14 @@ var ASM_CONSTS = {
     });
     return (Module.bridgeOutputs || []).length;
   },
-  41714621: ($0, $1, $2) => {
+  41717181: ($0, $1, $2) => {
     const d = Module.bridgeOutputs[Number($0)];
     if (d) {
       stringToUTF8(d.deviceId, Number($1), 512);
       stringToUTF8(d.label || "Audio output " + (Number($0) + 1), Number($2), 512);
     }
   },
-  41714799: $0 => {
+  41717359: $0 => {
     const ctx = Module.ueAudioContext;
     const id = UTF8ToString(Number($0));
     if (ctx?.setSinkId) {
@@ -7992,29 +7992,29 @@ var ASM_CONSTS = {
       ctx.setSinkId(id).then(() => Module.bridgeSinks.set(id, ctx)).catch(() => Module.bridgeSinks.delete(id));
     }
   },
-  41715059: $0 => {
+  41717619: $0 => {
     const ctx = Module.bridgeSinks?.get(UTF8ToString(Number($0)));
     return ctx && ctx.state !== "closed" ? 1 : 0;
   },
-  41715172: () => {
+  41717732: () => {
     Module.removeBridgeBrowserControls?.();
   },
-  41715217: () => {
+  41717777: () => {
     Module.bridgeBrowserControlsUpdate?.([]);
     Module.bridgeBrowserControlsReceipt?.("");
   },
-  41715306: $0 => {
+  41717866: $0 => {
     Module.bridgeBrowserControlsUpdate?.(JSON.parse(UTF8ToString(Number($0))));
   },
-  41715387: $0 => {
+  41717947: $0 => {
     Module.bridgeBrowserControlsReceipt?.(UTF8ToString(Number($0)));
   },
-  41715457: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
-  41715520: () => {
+  41718017: () => matchMedia("(any-pointer: coarse)").matches ? 1 : 0,
+  41718080: () => {
     const button = document.getElementById("bridge-fullscreen");
     return button ? Math.ceil(innerWidth - button.getBoundingClientRect().left) : 0;
   },
-  41715666: ($0, $1, $2) => {
+  41718226: ($0, $1, $2) => {
     try {
       const stored = JSON.parse(localStorage.getItem(UTF8ToString(Number($0))));
       if (!Array.isArray(stored) || stored.length !== 6 || typeof stored[5] !== "string") return 0;
@@ -8028,12 +8028,12 @@ var ASM_CONSTS = {
       return 0;
     }
   },
-  41716073: ($0, $1, $2, $3, $4, $5, $6) => {
+  41718633: ($0, $1, $2, $3, $4, $5, $6) => {
     try {
       localStorage.setItem(UTF8ToString(Number($0)), JSON.stringify([ $1, $2, $3, $4, $5, UTF8ToString(Number($6)) ]));
     } catch (error) {}
   },
-  41716216: () => {
+  41718776: () => {
     (function() {
       if (document.getElementById("bridge-accessible-controls")) {
         return;
@@ -8247,26 +8247,26 @@ var ASM_CONSTS = {
       document.body.prepend(frame);
     })();
   },
-  41723403: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
-  41723501: () => {
+  41725963: () => navigator.mediaDevices?.selectAudioOutput && Module.ueAudioContext?.setSinkId ? 1 : 0,
+  41726061: () => {
     navigator.mediaDevices.selectAudioOutput().then(d => {
       Module.bridgeOutputs = [ d ];
     }).catch(() => {});
   },
-  41723608: $0 => {
+  41726168: $0 => {
     Module.setBridgeBrowserControls?.(!!$0);
   },
-  41723654: () => {
+  41726214: () => {
     const route = new URLSearchParams(location.search).get("phoenixLobby");
     if (!route || !route.startsWith("/") || route.split("/").slice(1).some(part => !/^[a-zA-Z0-9_-]*$/.test(part))) {
       return 0n;
     }
     return stringToNewUTF8(location.origin + (route.endsWith("/") ? route.slice(0, -1) : route));
   },
-  41723950: $0 => {
+  41726510: $0 => {
     document.getElementById("phoenix-lobby-input-" + $0)?.remove();
   },
-  41724019: ($0, $1) => {
+  41726579: ($0, $1) => {
     (function() {
       const id = $0;
       const maxSaveBytes = $1;
@@ -8310,10 +8310,10 @@ var ASM_CONSTS = {
       input.click();
     })();
   },
-  41725031: $0 => {
+  41727591: $0 => {
     window.open(UTF8ToString(Number($0)), "_blank", "noopener");
   },
-  41725095: () => {
+  41727655: () => {
     try {
       const Ua = navigator.userAgent || "";
       const Touch = navigator.maxTouchPoints || 0;
